@@ -1,111 +1,378 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Images anti-ocr </title>
-    <meta charset="utf-8" />
-    <script type="text/javascript" src="./main.js"></script>
-    <style>
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Anti-OCR — Free Browser Tool to Protect Images from OCR</title>
+  <meta
+    name="description"
+    content="Protect images and screenshots from automated OCR scanning with Image Anti-OCR. 100% client-side, zero-dependency browser tool using HTML5 Canvas noise and interference lines—no uploads, full privacy."
+  />
+  <meta
+    name="keywords"
+    content="image anti-ocr, anti ocr tool, prevent ocr, bypass ocr, protect image text, image obfuscation, html5 canvas anti ocr, browser privacy tool, anti scraping image"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Image Anti-OCR — Protect Images from Automated OCR" />
+  <meta
+    property="og:description"
+    content="Free, zero-dependency, 100% local browser tool to obfuscate text in images against OCR bots while keeping it readable for humans."
+  />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Image Anti-OCR — Browser-Based Image Obfuscation" />
+  <meta
+    name="twitter:description"
+    content="Add customizable anti-OCR noise and interference lines locally in your browser. Zero uploads, instant PNG export."
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Image Anti-OCR",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "description": "Lightweight, zero-framework client-side web tool that adds noise dots and interference lines to images to prevent automated OCR extraction while maintaining human readability.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
 </head>
-
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9.5 9.5 14.5 14.5"></path>
+            <path d="M14.5 9.5 9.5 14.5"></path>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Image Anti-OCR</h1>
+          <p class="brand-sub">Client-side image obfuscation against automated OCR</p>
+        </div>
+      </div>
 
-    <div style="position: relative;">
-        <!-- set opactity 0 -->
-        <!-- support formats: jpg & png -->
-        <!-- <input id="upload-input" style="position: absolute; top: 0; bottom: 0; left: 0;right: 0; opacity: 0;"
-            type="file" accept="image/jpg, image/png" /> -->
+      <div class="header-actions">
+        <span class="privacy-pill" title="All image processing runs locally inside your browser">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          100% Local
+        </span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a
+          class="icon-btn"
+          href="https://github.com/BruceWind/Image-Anti-OCR"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View source on GitHub"
+          title="GitHub Repository"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
 
-        <input id="upload-input" style="position: absolute; top: 0; bottom: 0; left: 0;right: 0; opacity: 0;"
-            type="file" accept="image/jpg, image/png" onchange="showImg(this)" />
-        <!-- button and images: -->
-        <div style="text-align: top">
-            <span style="font-size: 18px;">click to upload：</span>
-            <img id="upload" src="./upload_icon.png" style="width: 40px; height: 40px; vertical-align: middle;" />
-
+  <main class="container workspace">
+    <!-- Left Control Panel -->
+    <aside class="panel controls-panel" aria-label="Image upload and Anti-OCR settings">
+      <section class="panel-section">
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          role="button"
+          tabindex="0"
+          aria-label="Upload an image by clicking, dragging and dropping, or pasting from clipboard"
+        >
+          <input
+            id="upload-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*"
+            hidden
+          />
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <p class="drop-title">Drop image here or <span class="link-text">browse</span></p>
+          <p class="drop-hint">PNG, JPG, WebP · Or press <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste</p>
         </div>
 
-        <p>
-            <img id="uploaded" style="vertical-align: middle; border: solid; max-width: 300; max-height: 300;" />
-        </p>
+        <div class="quick-load-row">
+          <button id="sample-btn" class="btn btn-subtle btn-sm" type="button">
+            Load Sample Image
+          </button>
+          <button id="clear-btn" class="btn btn-ghost btn-sm" type="button" disabled>
+            Clear
+          </button>
+        </div>
+      </section>
 
-        <p>
-            <img id="output" style="vertical-align: middle; border: solid; max-width: 400; max-height: 400;" />
-        </p>
+      <section class="panel-section">
+        <div class="section-head">
+          <h2 class="section-title">Presets</h2>
+        </div>
+        <div class="preset-group" role="group" aria-label="Anti-OCR strength presets">
+          <button class="preset-btn" type="button" data-preset="light">Light</button>
+          <button class="preset-btn is-active" type="button" data-preset="balanced">Balanced</button>
+          <button class="preset-btn" type="button" data-preset="strong">Strong</button>
+          <button class="preset-btn" type="button" data-preset="classic">Classic</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-head">
+          <h2 class="section-title">Parameters</h2>
+          <button id="reset-params-btn" class="text-btn" type="button">Reset</button>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="dot-density">Noise Dots</label>
+            <output id="dot-density-val" for="dot-density">45%</output>
+          </div>
+          <input id="dot-density" type="range" min="0" max="100" value="45" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="line-density">Interference Lines</label>
+            <output id="line-density-val" for="line-density">45%</output>
+          </div>
+          <input id="line-density" type="range" min="0" max="100" value="45" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="line-width">Stroke Thickness</label>
+            <output id="line-width-val" for="line-width">1.5 px</output>
+          </div>
+          <input id="line-width" type="range" min="1" max="4" step="0.5" value="1.5" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="noise-opacity">Opacity</label>
+            <output id="noise-opacity-val" for="noise-opacity">75%</output>
+          </div>
+          <input id="noise-opacity" type="range" min="15" max="100" step="5" value="75" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="color-mode">Noise Color</label>
+          </div>
+          <select id="color-mode" class="select-input">
+            <option value="mixed" selected>Mixed (Dark &amp; Light)</option>
+            <option value="black">Classic Black</option>
+            <option value="gray">Neutral Gray</option>
+            <option value="color">Multi-Color RGB</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="grain-toggle" type="checkbox" checked />
+          <span>Add subtle pixel grain</span>
+        </label>
+      </section>
+
+      <section class="panel-section actions-section">
+        <button id="regenerate-btn" class="btn btn-secondary" type="button" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Regenerate Pattern
+        </button>
+        <div class="export-row">
+          <button id="download-btn" class="btn btn-primary" type="button" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download PNG
+          </button>
+          <button id="copy-btn" class="btn btn-secondary" type="button" disabled title="Copy protected image to clipboard">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Preview Stage -->
+    <section class="panel preview-panel" aria-label="Image preview and comparison">
+      <div class="preview-toolbar">
+        <div id="image-meta" class="image-meta">No image selected</div>
+        <div class="view-tabs" role="tablist" aria-label="Preview layout">
+          <button class="view-tab is-active" type="button" role="tab" aria-selected="true" data-view="split">
+            Split
+          </button>
+          <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="side-by-side">
+            Side by Side
+          </button>
+          <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="output">
+            Output Only
+          </button>
+        </div>
+      </div>
+
+      <div id="preview-stage" class="preview-stage">
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="8" width="36" height="32" rx="4"></rect>
+              <circle cx="17" cy="19" r="3"></circle>
+              <path d="M42 32l-9-9-11 11-5-5-11 11"></path>
+            </svg>
+          </div>
+          <h3>Protect your image from automated OCR</h3>
+          <p>
+            Upload, drag &amp; drop, or paste any screenshot or image. Anti-OCR adds customizable
+            noise dots and interference lines directly on your device—nothing is ever sent to a server.
+          </p>
+          <button id="empty-sample-btn" class="btn btn-primary" type="button">
+            Try with Sample Image
+          </button>
+        </div>
+
+        <!-- Split Compare View -->
+        <div id="view-split" class="preview-view is-hidden">
+          <div id="split-container" class="split-container" style="--split: 50%;">
+            <img id="split-output" class="preview-img" alt="Anti-OCR protected output" />
+            <div class="split-overlay">
+              <img id="split-original" class="preview-img" alt="Original uploaded image" />
+            </div>
+            <span class="badge-tag badge-left">Original</span>
+            <span class="badge-tag badge-right">Protected</span>
+            <div class="split-divider" aria-hidden="true">
+              <span class="split-handle">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <input
+              id="split-slider"
+              class="split-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Drag to compare original and Anti-OCR protected image"
+            />
+          </div>
+        </div>
+
+        <!-- Side by Side View -->
+        <div id="view-side-by-side" class="preview-view side-by-side is-hidden">
+          <figure class="compare-card">
+            <figcaption>Original</figcaption>
+            <div class="img-frame">
+              <img id="uploaded" class="preview-img" alt="Original uploaded image" />
+            </div>
+          </figure>
+          <figure class="compare-card">
+            <figcaption>Anti-OCR Protected</figcaption>
+            <div class="img-frame">
+              <img id="output" class="preview-img" alt="Anti-OCR protected output" />
+            </div>
+          </figure>
+        </div>
+
+        <!-- Output Only View -->
+        <div id="view-output" class="preview-view output-only is-hidden">
+          <div class="img-frame">
+            <img id="output-single" class="preview-img" alt="Anti-OCR protected output" />
+          </div>
+        </div>
+      </div>
+
+      <div id="stats-bar" class="stats-bar is-hidden" aria-live="polite">
+        <span id="stat-dots">0 dots</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span id="stat-lines">0 lines</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span id="stat-time">0 ms</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="container info-grid" aria-label="Highlights">
+    <article class="info-card">
+      <h3>Zero Uploads, Full Privacy</h3>
+      <p>Every pixel is processed inside your browser via HTML5 Canvas. Works offline with no backend or tracking.</p>
+    </article>
+    <article class="info-card">
+      <h3>Readable by Humans, Hard for OCR</h3>
+      <p>Resolution-adaptive dots, interference lines, and pixel grain disrupt OCR segmentation without ruining legibility.</p>
+    </article>
+    <article class="info-card">
+      <h3>Ultra-Lightweight Vanilla Code</h3>
+      <p>Built with pure HTML, CSS, and JavaScript—zero UI frameworks, zero build steps, instant startup.</p>
+    </article>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Open-source under the <a href="https://github.com/BruceWind/Image-Anti-OCR/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        · Inspired by <a href="https://github.com/yuzu233/anti-ocr" target="_blank" rel="noopener noreferrer">anti-ocr</a>
+      </p>
+      <p>Pure HTML5 Canvas · Zero Dependencies</p>
     </div>
-    <canvas id="canvas" style="display:block" width="0" height="0"></canvas>
+  </footer>
+
+  <!-- Hidden processing canvas -->
+  <canvas id="canvas" hidden></canvas>
+
+  <!-- Lightweight toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="./app.js"></script>
 </body>
-<script type="text/javascript">
-
-    function $(id) {
-        return document.getElementById(id);
-    }
-    function processImg(image) {
-
-        factor = (image.height * image.width) / 32;
-
-        var canvas = $('canvas');
-        canvas.width = image.width;
-        canvas.height = image.height;
-        var context = canvas.getContext('2d');
-        context.drawImage(image, 0, 0);
-
-        //draw points randomly.
-        n2 = factor / 4;
-        for (var i = 0; i < n2; i++) {
-            x = random(0, canvas.width);
-            y = random(0, canvas.height);
-            context.lineWidth = 2;
-            context.beginPath();
-            context.moveTo(x, y);
-            context.lineTo(x + 1, y + 1);
-            context.closePath();
-            context.stroke();
-        }
-        i = 0;
-
-        //draw lines randomly.
-        for (var i = 0; i < factor / 50; i++) {
-            x = random(0, canvas.width);
-            y = random(0, canvas.height);
-            context.lineWidth = 2;
-            context.beginPath();
-            context.moveTo(x, y);
-            context.lineTo(x + random(- random(0, canvas.width / 2), random(0, canvas.width / 2)), y + random(- random(0, canvas.width / 2), random(0, canvas.width / 2))); //隨機畫線
-            context.closePath();
-            context.stroke();
-        }
-
-
-        var imageData = context.getImageData(0, 0, canvas.width, canvas.height);
-        var img = $("output");
-        img.src = canvas.toDataURL("image/png");
-    }
-
-    function random(min, max) {
-        return Math.round(Math.random() * (max - min)) + min;
-    }
-
-
-    function showImg(input) {
-        var file = input.files[0];
-        var reader = new FileReader()
-
-        reader.onload = function (e) {
-
-            var image = new Image();
-
-            image.src = reader.result;
-
-            image.onload = function () {
-
-                processImg(this);
-                document.getElementById('uploaded').src = image.src;
-                console.log("onLoaded:" + image.width + "*" + image.height);
-            };
-        }
-        reader.readAsDataURL(file);
-    }
-</script>
-
 </html>
