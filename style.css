@@ -711,7 +711,7 @@ input[type="range"]::-moz-range-thumb {
 
 .badge-tag {
   position: absolute;
-  top: 10px;
+  bottom: 10px;
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 11px;
@@ -720,7 +720,10 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #ffffff;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   pointer-events: none;
   z-index: 2;
 }
